@@ -544,6 +544,6 @@ function init() {
         if (bootScreen) bootScreen.classList.add('hidden');
         startScreen.classList.remove('hidden');
         startBtn.focus();
-    }, 3200);
+    }, 4500);
 }
 init();

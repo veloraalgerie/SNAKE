@@ -127,7 +127,7 @@ canvas {
     display: block;
 }
 
-/* Boot Screen */
+/* Boot Screen Choreography */
 #boot-screen {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
@@ -135,20 +135,39 @@ canvas {
     justify-content: center;
     background-color: #8b9c66;
     z-index: 15; /* Above UI, below LCD grid */
+    animation: bootScreenFade 4.5s linear forwards;
 }
 
-.boot-logo {
+@keyframes bootScreenFade {
+    0%, 80% { opacity: 1; background-color: #8b9c66; }
+    85% { opacity: 1; background-color: #d8dec9; } /* Backlight Flash */
+    90% { opacity: 1; background-color: #8b9c66; }
+    100% { opacity: 0; background-color: #8b9c66; }
+}
+
+.boot-logo-container {
+    position: absolute;
+    width: 100%;
+    top: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     font-size: 32px;
     color: #303e27;
-    margin-top: 50%;
-    animation: bootScroll 3.2s linear forwards;
+    line-height: 1.5;
 }
 
-@keyframes bootScroll {
-    0% { transform: translateY(-300px); opacity: 1; }
-    30% { transform: translateY(0); opacity: 1; }
-    85% { transform: translateY(0); opacity: 1; }
-    100% { transform: translateY(0); opacity: 0; }
+.boot-logo-ibn {
+    animation: dropLogo 0.5s ease-out 0.5s both;
+}
+.boot-logo-nafis {
+    animation: dropLogo 0.5s ease-out 1.0s both;
+}
+
+@keyframes dropLogo {
+    0% { transform: translateY(-200px); opacity: 0; }
+    70% { transform: translateY(10px); opacity: 1; }
+    100% { transform: translateY(0); opacity: 1; }
 }
 
 .boot-snake {
@@ -156,10 +175,12 @@ canvas {
     width: 100px;
     height: 18px; 
     background: repeating-linear-gradient(90deg, #303e27 0, #303e27 18px, transparent 18px, transparent 20px);
-    top: 65%;
+    top: 75%;
     left: -100px;
-    animation: bootSnakeCrawl 2.5s steps(25, end) forwards, bootSnakeWiggle 0.4s steps(2, end) infinite;
-    opacity: 0.9;
+    opacity: 0;
+    animation: 
+        bootSnakeCrawl 1.5s steps(20, end) 1.5s forwards, 
+        bootSnakeWiggle 0.4s steps(2, end) 1.5s infinite;
 }
 
 @keyframes bootSnakeWiggle {
@@ -168,8 +189,37 @@ canvas {
 }
 
 @keyframes bootSnakeCrawl {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(500px); }
+    0% { transform: translateX(0); opacity: 0.9; }
+    99% { transform: translateX(450px); opacity: 0.9; }
+    100% { transform: translateX(450px); opacity: 0; }
+}
+
+/* Boot sequence fireworks */
+.firework {
+    position: absolute;
+    width: 4px; height: 4px;
+    background-color: transparent;
+    border-radius: 50%;
+    opacity: 0;
+}
+.fw-1 { top: 25%; left: 20%; animation: pixelBurst 0.6s steps(4, end) 3.0s forwards; }
+.fw-2 { top: 25%; right: 20%; animation: pixelBurst 0.6s steps(4, end) 3.1s forwards; }
+.fw-3 { top: 45%; left: 15%; animation: pixelBurst 0.6s steps(4, end) 3.2s forwards; }
+.fw-4 { top: 45%; right: 15%; animation: pixelBurst 0.6s steps(4, end) 3.3s forwards; }
+
+@keyframes pixelBurst {
+    0% { 
+        box-shadow: 0 0 0 2px #303e27, 0 -8px 0 #303e27, 0 8px 0 #303e27, -8px 0 0 #303e27, 8px 0 0 #303e27; 
+        opacity: 1;
+    }
+    50% { 
+        box-shadow: -15px -15px 0 #303e27, 15px -15px 0 #303e27, -15px 15px 0 #303e27, 15px 15px 0 #303e27; 
+        opacity: 1;
+    }
+    100% { 
+        box-shadow: -25px -25px 0 #303e27, 25px -25px 0 #303e27, -25px 25px 0 #303e27, 25px 25px 0 #303e27; 
+        opacity: 0;
+    }
 }
 
 /* Overlays */
