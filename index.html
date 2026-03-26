@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Retro Snake</title>
+    <!-- Google Fonts for pixel font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:,">
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="game-wrapper">
+        <div class="header">
+            <h1 class="title">SNAKE</h1>
+            <div class="lang-toggle" style="display:flex; gap: 5px;">
+                <button id="lang-btn-fr" class="sys-btn active-lang" style="padding: 4px 8px; font-size: 10px;">FR</button>
+                <button id="lang-btn-en" class="sys-btn" style="padding: 4px 8px; font-size: 10px;">EN</button>
+            </div>
+        </div>
+        
+        <div class="screen-bezel">
+            <!-- Score display inside screen -->
+            <div class="in-screen-score">
+                <div class="score-board"><span data-i18n="score">SCORE: </span><span id="score">0</span></div>
+                <div class="score-board"><span data-i18n="hi">MAX: </span><span id="hi-score">0</span></div>
+            </div>
+            
+            <div class="screen-divider"></div>
+            
+            <!-- 400x400 internal resolution, scaled via CSS to fit screen -->
+            <div class="canvas-container">
+                <canvas id="gameCanvas" width="400" height="400"></canvas>
+            </div>
+            
+            <!-- Boot Sequence Screen -->
+            <div id="boot-screen">
+                <h1 class="boot-logo">VELORA</h1>
+                <div class="boot-snake"></div>
+            </div>
+
+            <!-- Overlay for Start Game -->
+            <div id="start-screen" class="hidden">
+                <h2>SNAKE</h2>
+                <div class="blink-text" data-i18n="press_space" style="font-size: 10px; margin-bottom: 15px;">APPUYEZ SUR ESPACE</div>
+                <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center;">
+                    <button id="start-btn" data-i18n="btn_start" class="screen-btn" style="font-size: 16px; padding: 15px 30px; width: 180px;">JOUER</button>
+                    <button id="view-leaderboard-btn" data-i18n="btn_leaderboard" class="screen-btn" style="width: 180px;">CLASSEMENT</button>
+                </div>
+            </div>
+
+            <!-- Overlay for Game Over -->
+            <div id="game-over-screen" class="hidden">
+                <h2 data-i18n="lbl_game_over">FIN DE JEU</h2>
+                <div id="final-score-display" style="font-size: 12px; margin-bottom: 10px; color: #303e27;"></div>
+                
+                <!-- Score Submission -->
+                <div id="score-submit-container" style="display: flex; flex-direction: column; align-items: center; gap: 5px; margin-bottom: 15px;">
+                    <label for="player-initials" data-i18n="lbl_record" style="font-size: 8px;">SAUVER SCORE:</label>
+                    <input type="text" id="player-initials" data-i18n="plh_initials" maxlength="5" placeholder="AAAAA" autocomplete="off">
+                    <button id="submit-score-btn" data-i18n="btn_submit" class="screen-btn" style="padding: 8px 12px; font-size: 10px;">VALIDER</button>
+                    <div id="submit-status" style="font-size: 8px; height: 10px; text-transform: uppercase;"></div>
+                </div>
+
+                <button id="return-menu-btn" data-i18n="btn_menu" class="screen-btn">MENU</button>
+            </div>
+            
+            <!-- Leaderboard Display Overlay -->
+            <div id="leaderboard-screen" class="hidden">
+                <h2 data-i18n="lbl_top7" style="font-size: 16px; margin-bottom: 15px; color:#303e27;">CLASSEMENT</h2>
+                <div id="leaderboard-list">
+                    Chargement...
+                </div>
+                <button id="close-leaderboard-btn" data-i18n="btn_close" class="screen-btn" style="margin-top: 15px;">FERMER</button>
+            </div>
+            
+            <!-- Overlay for Pause -->
+            <div id="pause-screen" class="hidden">
+                <h2 data-i18n="lbl_paused">PAUSE</h2>
+            </div>
+            
+            <!-- LCD Effects Overlay -->
+            <div class="lcd-overlay"></div>
+        </div>
+
+        <div class="controls-dpad">
+            <div class="dpad-row">
+                <button class="dpad-btn" id="btn-up">▲</button>
+            </div>
+            <div class="dpad-row">
+                <button class="dpad-btn" id="btn-left">◀</button>
+                <button class="dpad-btn" id="btn-down">▼</button>
+                <button class="dpad-btn" id="btn-right">▶</button>
+            </div>
+            
+            <!-- Gameboy "Select/Start" style positioning -->
+            <button id="pause-btn" data-i18n="btn_pause" class="sys-btn" style="position: absolute; bottom: 0; right: 10px;">PAUSE</button>
+        </div>
+
+        <div class="brand-signature">Made by Velora</div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
